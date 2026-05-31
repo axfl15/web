@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA \ Studio Wellness - Vista Previa Móvil</title>
+    
+    <!-- Fuentes Tipográficas Estilo Hotel Boutique -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Vectoriales Finos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* PALETA DE COLORES PREMIUM (Estética Apple / Unisex) */
+        :root {
+            --bg-primary: #F9F6F0;       /* Tono Arena Claro */
+            --bg-secondary: #F0EAE1;     /* Tono Piedra para contraste */
+            --text-primary: #111111;     /* Negro Carbón */
+            --text-secondary: #666666;   /* Gris de lectura */
+            --white: #FFFFFF;
+            --border: #E4DEC9;           /* Líneas divisorias finas */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* SIMULADOR DE CELULAR PARA COMPUTADORA */
+        body {
+            background-color: #1a1a1a; /* Fondo oscuro exterior en PC */
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor que imita un Smartphone Moderno */
+        .phone-wrapper {
+            width: 100%;
+            max-width: 412px; /* Ancho estándar de un teléfono */
+            height: 100vh;
+            max-height: 892px; /* Alto estándar de un iPhone/Android */
+            background-color: var(--bg-primary);
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 8px solid #2d2d2d;
+            border-radius: 32px;
+        }
+
+        /* Quitar los bordes de celular si se abre directamente en una pantalla móvil real */
+        @media (max-width: 480px) {
+            body { background-color: var(--bg-primary); }
+            .phone-wrapper {
+                max-width: 100%;
+                height: auto;
+                max-height: none;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        /* Ocultar barra de scroll interna del simulador de forma estética */
+        .phone-wrapper::-webkit-scrollbar {
+            width: 4px;
+        }
+        .phone-wrapper::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+
+        /* REGLAS DE DISEÑO DE LA WEB */
+        h1, h2, h3 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        /* 1. NAVEGACIÓN FIJA */
+        nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            background-color: rgba(249, 246, 240, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(228, 222, 201, 0.4);
+        }
+
+        /* Forzar fixed si es celular real */
+        @media (max-width: 480px) {
+            nav { position: fixed; }
+        }
+
+        .logo {
+            font-size: 1rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-cta {
+            background-color: var(--text-primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            padding: 100px 20px 40px 20px;
+            background-color: var(--bg-primary);
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.15;
+            margin-bottom: 16px;
+            margin-top: 20px;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .btn-premium {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--text-primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 28px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .hero-image-wrapper {
+            margin-top: 32px;
+            height: 260px;
+            background-color: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&q=80&w=600');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(10%) brightness(95%);
+        }
+
+        /* 3. SECCIONES GENERALES */
+        section {
+            padding: 60px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+        }
+
+        .section-header span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 1.7rem;
+            line-height: 1.2;
+        }
+
+        /* BENEFICIOS */
+        .benefits-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .benefit-card i {
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            stroke-width: 1.25;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .benefit-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* TARJETAS DE SERVICIOS */
+        .services-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        .service-duration {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .service-price {
+            font-family: 'Syne', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+        }
+
+        .service-card p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .service-mood {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            background-color: var(--bg-secondary);
+            padding: 4px 10px;
+            align-self: flex-start;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        /* LA EXPERIENCIA SENSORIAL */
+        .experience {
+            background-color: var(--bg-secondary);
+        }
+
+        .experience-image {
+            height: 220px;
+            background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=600');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 32px;
+        }
+
+        .experience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .experience-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .experience-item i {
+            color: var(--text-primary);
+        }
+
+        /* TESTIMONIOS */
+        .testimonials-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            border-left: 2px solid var(--text-primary);
+            padding-left: 20px;
+        }
+
+        .testimonial-card p {
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .testimonial-author {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+        }
+
+        /* SECCIÓN DE CIERRE (CTA FINAL) */
+        .cta-section {
+            background-color: var(--text-primary);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            color: var(--white);
+            font-size: 1.85rem;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .cta-section p {
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .cta-section .btn-premium {
+            background-color: var(--white);
+            color: var(--text-primary);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            padding: 32px 20px;
+            background-color: var(--bg-primary);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTENEDOR DEL ENTORNO MÓVIL -->
+    <div class="phone-wrapper">
+        
+        <!-- BARRA SUPERIOR -->
+        <nav>
+            <div class="logo">AURA <span>\ WELLNESS</span></div>
+            <a href="https://wa.me/524433769097?text=Hola,%20solicito%20información%20sobre%20las%20sesiones%20premium." class="nav-cta" target="_blank">Reservar</a>
+        </nav>
+
+        <!-- PÁGINA PRINCIPAL / HERO -->
+        <header class="hero">
+            <h1>Experiencia wellness premium a domicilio.</h1>
+            <p>Convertimos tu hogar, suite de hotel o departamento en un templo privado de absoluta restauración física y mental. Atención selecta en Morelia.</p>
+            <a href="https://wa.me/524433769097?text=Hola,%20quiero%20agendar%20un%20masaje%20a%20domicilio%20en%20Morelia." class="btn-premium" target="_blank">
+                <span>Agendar Reserva</span>
+                <i data-lucide="arrow-right" size="16"></i>
+            </a>
+            <div class="hero-image-wrapper">
+                <div class="hero-image"></div>
+            </div>
+        </header>
+
+        <!-- SECCIÓN DE BENEFICIOS -->
+        <section>
+            <div class="section-header">
+                <span>Beneficios Exclusivos</span>
+                <h2>El confort de la desconexión total.</h2>
+            </div>
+            <div class="benefits-layout">
+                <div class="benefit-card">
+                    <i data-lucide="home" size="24"></i>
+                    <h3>Privacidad Concedida</h3>
+                    <p>Ahórrate el tráfico y los tiempos muertos de traslado. La transición de tu terapia al descanso es inmediata, en tu propio entorno seguro.</p>
+                </div>
+                <div class="benefit-card">
+                    <i data-lucide="shield-check" size="24"></i>
+                    <h3>Sanidad de Grado Clínico</h3>
+                    <p>Cada servicio implementa linos esterilizados individuales y protocolos estrictos de sanitización de equipo antes de entrar.</p>
+                </div>
+                <div class="benefit-card">
+                    <i data-lucide="clock" size="24"></i>
+                    <h3>Cronometría Exacta</h3>
+                    <p>Entendemos el valor de tu tiempo. Los terapeutas llegan puntuales, con discreción y listos para iniciar de forma ágil.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENÚ DE MASAJES -->
+        <section>
+            <div class="section-header">
+                <span>El Menú</span>
+                <h2>Sesiones de precisión terapéutica.</h2>
+            </div>
+            <div class="services-layout">
+                <!-- Servicio 1 -->
+                <div class="service-card">
+                    <div class="service-meta">
+                        <span class="service-duration">80 MIN</span>
+                        <span class="service-price">$1,300 MXN</span>
+                    </div>
+                    <h3>Masaje Relajante Sueco</h3>
+                    <p>Maniobras largas y fluidas con presiones controladas. Ideal para restaurar los patrones de sueño y disolver la fatiga del día a día.</p>
+                    <span class="service-mood">Silencio Mental</span>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="service-card">
+                    <div class="service-meta">
+                        <span class="service-duration">80 MIN</span>
+                        <span class="service-price">$1,500 MXN</span>
+                    </div>
+                    <h3>Deep Tissue Therapy</h3>
+                    <p>Técnica enfocada en los planos musculares profundos. Diseñado meticulosamente para liberar contracturas por estrés laboral o deportivo.</p>
+                    <span class="service-mood">Alivio Estructural</span>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="service-card">
+                    <div class="service-meta">
+                        <span class="service-
+                  
+
+        <!-- EXPERIENCIA CINCO ESTRELLAS -->
+        <section class="experience">
+            <div class="experience-image"></div>
+            <div class="section-header">
+                <span>La Atmósfera</span>
+                <h2>Cuidamos cada estímulo sensorial.</h2>
+            </div>
+            <ul class="experience-list">
+                <li class="experience-item"><i data-lucide="check" size="16"></i> Aromaterapia botánica y orgánica</li>
+                <li class="experience-item"><i data-lucide="check" size="16"></i> Aceites de origen 100% vegetal</li>
+                <li class="experience-item"><i data-lucide="check" size="16"></i> Terapeutas certificados y seleccionados</li>
+                <li class="experience-item"><i data-lucide="check" size="16"></i> Cobertura en Casas, Hoteles y Depas</li>
+            </ul>
+        </section>
+
+        <!-- TESTIMONIOS EDITORIALES -->
+        <section>
+            <div class="section-header">
+                <span>Garantía de Confianza</span>
+                <h2>La opinión de perfiles exigentes.</h2>
+            </div>
+            <div class="testimonials-layout">
+                <div class="testimonial-card">
+                    <p>"Un nivel técnico excepcional. He reservado en hoteles de lujo en el extranjero y el servicio de AURA en mi casa de Altozano no les pide absolutamente nada."</p>
+                    <span class="testimonial-author">Mauricio G. — Altozano</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>"La pulcritud con la que manejan todo el montaje me dio absoluta seguridad desde el primer minuto. Muy recomendables."</p>
+                    <span class="testimonial-author">Elena R. — Las Américas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CIERRE CON ENLACE DE WHATSAPP -->
+        <section class="cta-section">
+            <h2>Agenda tu próxima pausa de restauración.</h2>
+            <p>Coordinamos de manera ágil los detalles logísticos de tu sesión mediante una breve conversación por WhatsApp.</p>
+            <a href="https://wa.me/524433769097?text=Hola,%20me%20gustaría%20agendar%20un%20masaje%20a%20domicilio%20en%20Morelia." class="btn-premium" target="_blank">
+                <span>Contactar vía WhatsApp</span>
+                <i data-lucide="message-circle" size="16"></i>
+            </a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div>© 2026 AURA \ Studio Wellness. Morelia, Michoacán.</div>
+            <div>Atención exclusiva mediante reservación previa de seguridad.</div>
+        </footer>
+
+    </div> <!-- FIN DEL SIMULADOR MÓVIL -->
+
+    <!-- ACTIVACIÓN AUTOMÁTICA DE ICONOS -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
